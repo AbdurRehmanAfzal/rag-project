@@ -24,7 +24,7 @@ const IMG = {
 
 export const projectsData: Project[] = [
   {
-    id: "13",
+    id: "17",
     category: "AI Product / Multi-Tenant SaaS",
     title: "Concierge: AI Assistant for Dubai Businesses",
     thumbnail: "/assets/concierge/card.webp",
@@ -42,6 +42,41 @@ export const projectsData: Project[] = [
       "/assets/concierge/agent-ar-mobile.webp",
       "/assets/concierge/signup-desktop.webp",
     ],
+  },
+  {
+    id: "13",
+    category: "Agentic AI / Vision-Language Models",
+    title: "AI Annotation: VLM-Powered Dashcam Safety Event Pipeline",
+    thumbnail: IMG.car,
+    description:
+      "A production AI annotation service for a fleet-safety telematics platform that automatically reviews and labels dashcam safety events (crashes, hard braking, seat-belt violations, and road- and driver-facing camera obstruction), replacing slow manual review with consistent, explainable AI decisions at scale. Events arrive over AWS SQS and are routed to a dedicated LangGraph workflow per event type, where Triton-served computer vision models and multi-step Vision-Language Model (VLM) reasoning combine into structured decision labels, tuned by Statsig dynamic thresholds and false-positive rejection logic. My role: I owned the ML and AI side end to end: designing the AI annotation pipelines, building the LangChain/LangGraph agentic workflows and VLM prompt and decision logic, integrating the ML models (Triton inference, OpenRouter LLM/VLM APIs, Snowflake data), and the false-positive rejection and threshold tuning that keep labels accurate in production. The service ships as a containerised Python 3.12 app on Kubernetes across US, EU, and Canada with ArgoCD GitOps, Terraform, Datadog observability, and automated GitHub Actions CI/CD.",
+    technologies: ["Python 3.12", "LangGraph", "LangChain", "Vision-Language Models", "Computer Vision", "OpenRouter", "NVIDIA Triton", "Prompt Engineering", "AWS SQS", "Snowflake", "Statsig", "Docker", "Kubernetes", "ArgoCD", "Terraform", "Datadog", "GitHub Actions"],
+    links: [],
+    screenshots: [],
+  },
+  {
+    id: "14",
+    category: "Voice AI / Telephony",
+    title: "Mojeeb Agent: AI Voice Concierge on Hotel Phone Systems",
+    thumbnail: IMG.robot,
+    description:
+      "Voice channel for Mojeeb Agent, a multi-tenant, white-labelled AI agent platform for the Saudi market. A hotel guest presses one button (800) on the room phone and talks to an AI concierge through the hotel's own PBX, with no telecom carrier, new number or SIM. I built the LiveKit SIP voice agent (Deepgram speech-to-text and text-to-speech, Groq LLM, Silero VAD and turn detection) and integrated it with a Yeastar PBX over a peer SIP trunk: the agent knows the caller's room automatically, transfers the call to reception via SIP REFER in about 0.6 s, and handles PBX-originated wake-up calls where the agent speaks within 1.3 s. Validated with G.722 HD audio and DTMF, latency across 20 test calls (about 1 s to the first word), and concurrent calls; wrote the technical report, hotel-IT runbook and CTO/CEO briefs, and planned the 3CX PBX extension.",
+    technologies: ["Python 3.12", "LiveKit Agents", "LiveKit SIP", "Deepgram STT/TTS", "Groq LLM", "Silero VAD", "SIP / VoIP", "Yeastar PBX", "3CX", "G.722"],
+    links: [
+      { label: "Website", url: "https://www.mojeebai.com" },
+    ],
+    screenshots: [],
+  },
+  {
+    id: "15",
+    category: "Agentic AI Platform / Frontend",
+    title: "Voicecake Agent Platform: Owner Web App (Arabic & English)",
+    thumbnail: IMG.code,
+    description:
+      "The web app for the Voicecake agent platform (white-labelled per customer, e.g. Mojeeb), where business owners and their teams watch and steer their AI agents. As the front-end developer I built conversations, approvals (every action that sends or changes something asks Yes / No / Edit first), activity with step-by-step proof, a department-wise rulebook with history and change proposals, people and scope, and live updates over a server-sent event stream. Fully bilingual Arabic and English with right-to-left layout on every page, contract-first against an OpenAPI spec with generated TypeScript types and a single API client, and five page states (loading, empty, error, no access, live). Shipped as a Next.js 16 static export with unit, component and Playwright end-to-end tests in GitHub Actions CI.",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "TailwindCSS 4", "TanStack Query", "Server-Sent Events", "OpenAPI", "i18n / RTL", "Vitest", "Playwright", "GitHub Actions", "Vercel"],
+    links: [],
+    screenshots: [],
   },
   {
     id: "1",
@@ -183,6 +218,19 @@ export const projectsData: Project[] = [
       "A telecom network configuration auditing system using Python, PostgreSQL, Apache Kafka, pandas, and Jupyter Notebooks. Automates Golden Parameter List auditing across Ericsson and Huawei 4G and 3G networks, reducing manual audit time by 80%.",
     technologies: ["Python", "PostgreSQL", "Apache Kafka", "pandas", "Jupyter"],
     links: [],
+    screenshots: [],
+  },
+  {
+    id: "16",
+    category: "RAG / AI Search (In Development)",
+    title: "Nightlife.net AI Search Assistant (In Development)",
+    thumbnail: IMG.social,
+    description:
+      "Currently in development: an AI search assistant for nightlife.net, a US nightlife and entertainment portal and business directory (nightclubs, bars, restaurants, hotels, concerts and events). Instead of clicking filters, users ask in plain language, for example \"a rooftop bar in Miami with live Latin music this Saturday\", and get grounded answers on the site's own pages. Designed as a separate FastAPI service that never modifies the existing product: hybrid retrieval with pgvector semantic search plus Postgres trigram keyword search, hard SQL filters for city, date and category extracted from the query, GPT-4o-mini answers grounded only in retrieved listings, Redis caching, a nightly sync job that re-embeds the catalogue from the existing GraphQL/PostgreSQL data into its own index table, and query and gap logging for the content team.",
+    technologies: ["FastAPI", "Python", "OpenAI GPT-4o-mini", "pgvector", "PostgreSQL (pg_trgm)", "Hybrid Search", "Redis", "GraphQL", "Next.js"],
+    links: [
+      { label: "Client Site", url: "https://nightlife.net" },
+    ],
     screenshots: [],
   },
 ];
