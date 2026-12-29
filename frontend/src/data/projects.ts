@@ -24,6 +24,26 @@ const IMG = {
 
 export const projectsData: Project[] = [
   {
+    id: "13",
+    category: "AI Product / Multi-Tenant SaaS",
+    title: "Concierge: AI Assistant for Dubai Businesses",
+    thumbnail: "/assets/concierge/card.webp",
+    description:
+      "Own live AI product, built and run under OOP Solutions: a multi-tenant AI assistant for business websites in Dubai and the GCC, real estate first. It answers in English, Arabic and Urdu only from each business's own listings and documents, never invents prices, captures leads with a summary and books viewings. Includes voice calls in the browser (Pipecat + Deepgram), property portal feed sync, an owner console, and personal pages for real-estate agents with self-serve sign-up, a dashboard, listings with permit QR codes, a one-click Arabic version, own domains and monthly plans. Tenant-isolated data, AI-judge evals and 85 automated tests in CI.",
+    technologies: ["FastAPI", "SQLAlchemy", "PostgreSQL", "Anthropic Claude", "Pipecat", "Deepgram", "JavaScript", "Docker", "Traefik", "GitHub Actions"],
+    links: [
+      { label: "Live Product", url: "https://dxbbuildings.com" },
+      { label: "Sample Agent Page", url: "https://demo.dxbbuildings.com/a/layla" },
+      { label: "Product Page", url: "https://oopsolutions.com/products/concierge" },
+    ],
+    screenshots: [
+      "/assets/concierge/agent-desktop.webp",
+      "/assets/concierge/agent-chat-mobile.webp",
+      "/assets/concierge/agent-ar-mobile.webp",
+      "/assets/concierge/signup-desktop.webp",
+    ],
+  },
+  {
     id: "1",
     category: "RAG / Conversational AI",
     title: "B1 Chatbot: AI Real Estate Assistant",
