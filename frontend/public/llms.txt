@@ -20,6 +20,7 @@ Full-Stack Python Developer at B1 Properties (Dubai, UAE), Jan 2025-Present: bui
 
 ## Selected Projects
 
+- Concierge (dxbbuildings.com): his own live multi-tenant AI assistant for Dubai/GCC business websites, real estate first; English/Arabic/Urdu, grounded answers, lead capture, browser voice calls, agent pages with self-serve sign-up (FastAPI, PostgreSQL, Anthropic Claude, Pipecat, Deepgram)
 - B1 Chatbot: production AI real estate assistant (GPT-4, LangChain, ChromaDB, Django, Telegram Bot API)
 - AI-Powered EID Document Processing System: 6-stage YOLOv8 + OCR pipeline for a UAE government client (Hamriyah Free Zone Authority)
 - AI-Assisted News Intelligence Platform: multi-source RSS ingestion, GPT-4 summarization, automated reporting
